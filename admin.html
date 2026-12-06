@@ -3,56 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | TecPro Software Home</title>
+    <title>Admin Portal | TecPro Software Home</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="admin-body">
 
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
 
-    <!-- Admin Login Screen -->
+    <!-- Premium Admin Login Screen -->
     <div id="loginScreen" class="admin-login-wrapper">
-        <div class="order-container glass" style="width: 100%; max-width: 400px; text-align: center;">
-            <h2>Admin <span>Login</span></h2>
-            <p class="section-subtitle" style="margin-bottom: 20px;">Enter Admin Password to access dashboard</p>
-            <div class="input-group">
-                <input type="password" id="adminPass" placeholder="Enter Password">
+        <div class="login-card glass">
+            <div class="lock-badge">🔐</div>
+            <span class="badge" style="margin-bottom: 12px;">Secure Access</span>
+            <h2>TecPro <span>Admin Portal</span></h2>
+            <p class="login-sub">Sign in to manage customer orders & software catalog</p>
+            
+            <div class="input-group" style="text-align: left; margin-top: 25px;">
+                <label>Master Password</label>
+                <input type="password" id="adminPass" placeholder="••••••••••" onkeypress="if(event.key === 'Enter') checkAdminLogin()">
             </div>
-            <button onclick="checkAdminLogin()" class="btn-primary full-width">Unlock Dashboard</button>
-            <p id="loginError" style="color: #ff4d4d; margin-top: 10px; font-size: 0.85rem;"></p>
-            <a href="index.html" style="display: inline-block; margin-top: 20px; color: #94a3b8; font-size: 0.85rem;">← Back to Website</a>
+            
+            <button onclick="checkAdminLogin()" class="btn-primary full-width glow-btn">Unlock Dashboard →</button>
+            <p id="loginError" class="error-msg"></p>
+            
+            <div class="login-footer">
+                <a href="index.html">← Return to TecPro Home</a>
+            </div>
         </div>
     </div>
 
-    <!-- Main Admin Dashboard (Hidden until logged in) -->
+    <!-- Main Admin Dashboard -->
     <div id="adminDashboard" style="display: none;">
         <nav class="navbar glass">
-            <div class="logo">TecPro <span>Admin Panel</span></div>
-            <ul class="nav-links">
-                <li><a href="index.html">View Live Site</a></li>
-                <li><button onclick="logoutAdmin()" class="btn-nav" style="border:none; cursor:pointer;">Logout</button></li>
+            <div class="logo">TecPro <span>Command Center</span></div>
+            <ul class="nav-links" style="display: flex;">
+                <li><a href="index.html" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">🌐 Live Site</a></li>
+                <li><button onclick="logoutAdmin()" class="btn-danger-nav">Logout</button></li>
             </ul>
         </nav>
 
-        <section class="section" style="padding-top: 40px;">
+        <div class="dashboard-wrapper">
+            <!-- Top Stats Overview Row -->
+            <div class="stats-row">
+                <div class="stat-card glass">
+                    <div class="stat-icon blue-glow">📥</div>
+                    <div>
+                        <p class="stat-label">Total Inquiries</p>
+                        <h3 id="statOrders" class="stat-value">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon purple-glow">🚀</div>
+                    <div>
+                        <p class="stat-label">Published Apps</p>
+                        <h3 id="statProducts" class="stat-value">3</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon green-glow">⚡</div>
+                    <div>
+                        <p class="stat-label">Database Status</p>
+                        <h3 class="stat-value" style="color: #10b981; font-size: 1.2rem;">Connected</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Grid -->
             <div class="admin-grid">
                 
-                <!-- Left Column: Add New Product -->
-                <div class="glass" style="padding: 30px; border-radius: 16px; height: fit-content;">
-                    <h3 style="margin-bottom: 20px; color: #00d2ff;">➕ Add New Software Product</h3>
+                <!-- Left Column: Publish Software -->
+                <div class="panel-box glass">
+                    <div class="panel-header">
+                        <h3>➕ Publish New Software</h3>
+                        <p>Add a new product card directly to your home page</p>
+                    </div>
+
                     <form id="addProductForm">
-                        <div class="input-group">
-                            <label>Icon Emoji (e.g. 💻, 📱, 🏥, 📊)</label>
-                            <input type="text" id="prodIcon" value="💻" required>
+                        <div class="form-row">
+                            <div class="input-group" style="flex: 0.35;">
+                                <label>Icon</label>
+                                <input type="text" id="prodIcon" value="💻" style="text-align: center; font-size: 1.2rem;" required>
+                            </div>
+                            <div class="input-group" style="flex: 1;">
+                                <label>Software Title</label>
+                                <input type="text" id="prodName" placeholder="e.g. TecPro Pharmacy POS" required>
+                            </div>
                         </div>
+
                         <div class="input-group">
-                            <label>Software Name</label>
-                            <input type="text" id="prodName" placeholder="e.g. TecPro Pharmacy POS" required>
-                        </div>
-                        <div class="input-group">
-                            <label>Platform Tag</label>
+                            <label>Platform Category</label>
                             <select id="prodTag">
                                 <option value="Windows Desktop">Windows Desktop</option>
                                 <option value="Android App">Android App</option>
@@ -60,31 +102,37 @@
                                 <option value="Web Application">Web Application</option>
                             </select>
                         </div>
+
                         <div class="input-group">
-                            <label>Short Description</label>
-                            <textarea id="prodDesc" rows="3" placeholder="Describe main features..." required></textarea>
+                            <label>Key Features Description</label>
+                            <textarea id="prodDesc" rows="3" placeholder="Briefly describe what this software does..." required></textarea>
                         </div>
-                        <button type="submit" class="btn-primary full-width">Publish to Website</button>
+
+                        <button type="submit" class="btn-primary full-width glow-btn">Publish to Website ✨</button>
                     </form>
 
-                    <hr style="border-color: rgba(255,255,255,0.1); margin: 30px 0;">
-                    <h4 style="margin-bottom: 15px;">Added Dynamic Products</h4>
-                    <div id="adminProductList">Loading...</div>
+                    <div class="divider"></div>
+                    <h4 class="sub-heading">Manage Published Products</h4>
+                    <div id="adminProductList" class="dynamic-list">Loading...</div>
                 </div>
 
-                <!-- Right Column: Customer Orders -->
-                <div class="glass" style="padding: 30px; border-radius: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <h3 style="color: #00d2ff;">📥 Customer Orders & Inquiries</h3>
-                        <span id="orderCount" class="badge" style="margin:0;">0 Orders</span>
+                <!-- Right Column: Customer Orders Feed -->
+                <div class="panel-box glass">
+                    <div class="panel-header flex-between">
+                        <div>
+                            <h3>📥 Customer Orders & Leads</h3>
+                            <p>Real-time inquiries submitted from your website</p>
+                        </div>
+                        <span id="orderCount" class="badge" style="margin: 0;">0 Orders</span>
                     </div>
+
                     <div id="ordersList" class="orders-list">
-                        <p style="color: #94a3b8;">Loading orders from Firebase...</p>
+                        <p style="color: #94a3b8;">Syncing with Firebase...</p>
                     </div>
                 </div>
 
             </div>
-        </section>
+        </div>
     </div>
 
     <!-- Firebase SDK -->
