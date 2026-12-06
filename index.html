@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecPro Software Home | Custom Windows, Android & Web Solutions</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background Glow Effects -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass">
+        <div class="logo">TecPro <span>Software Home</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#order" class="btn-nav">Order Now</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Next-Gen Business Automation</span>
+            <h1>Smart Software Solutions for Your <span>Growing Business</span></h1>
+            <p>We build fast, reliable, and modern Windows Desktop Software, Android Mobile Apps, and Custom Websites tailored for Sri Lankan businesses.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Explore Software</a>
+                <a href="#order" class="btn-secondary">Request Custom App</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <h2 class="section-title">Our Ready-Made <span>Software</span></h2>
+        <p class="section-subtitle">Tested, secure, and ready to deploy for your shop or business today.</p>
+
+        <div class="grid-container">
+            <!-- Product 1 -->
+            <div class="card glass">
+                <div class="card-icon">💎</div>
+                <h3>TecPro Pawning System</h3>
+                <p class="tag">Windows Desktop</p>
+                <p>Complete gold loan & pawning management with automated interest calculation, receipt printing, customer records, and cloud backup.</p>
+                <button onclick="selectProduct('TecPro Pawning System (Windows)')" class="btn-card">Inquire / Buy</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card glass">
+                <div class="card-icon">📱</div>
+                <h3>TecPro Reload Utility</h3>
+                <p class="tag">Android App</p>
+                <p>Fast USSD mobile reload app for Dialog & Mobitel with cash/credit tracking, PIN security, and instant transaction history.</p>
+                <button onclick="selectProduct('TecPro Reload Utility (Android)')" class="btn-card">Inquire / Buy</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card glass">
+                <div class="card-icon">🛒</div>
+                <h3>TecPro Retail POS</h3>
+                <p class="tag">Windows & Android</p>
+                <p>Smart inventory, stock management, barcode billing, and daily profit reports designed for retail shops and supermarkets.</p>
+                <button onclick="selectProduct('TecPro Retail POS System')" class="btn-card">Inquire / Buy</button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="card glass">
+                <div class="card-icon">🌐</div>
+                <h3>Custom Business Websites</h3>
+                <p class="tag">Web Development</p>
+                <p>Modern portfolio, photography booking, and company websites with direct WhatsApp order integration and fast cloud hosting.</p>
+                <button onclick="selectProduct('Custom Business Website')" class="btn-card">Inquire / Buy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <h2 class="section-title">Why Choose <span>TecPro?</span></h2>
+        <div class="features-grid">
+            <div class="feature-box glass">
+                <h4>⚡ Offline & Cloud Sync</h4>
+                <p>Work smoothly even without internet, with automatic cloud backup when connected.</p>
+            </div>
+            <div class="feature-box glass">
+                <h4>🔒 License Key Security</h4>
+                <p>Protected software architecture with dedicated license verification and data safety.</p>
+            </div>
+            <div class="feature-box glass">
+                <h4>🛠️ Custom Built for You</h4>
+                <p>Need a unique feature? We customize apps and websites to match your exact workflow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order / Contact Section -->
+    <section id="order" class="section">
+        <div class="order-container glass">
+            <h2 class="section-title">Place an <span>Order / Inquiry</span></h2>
+            <p class="section-subtitle">Fill out the details below to send your request directly via WhatsApp.</p>
+
+            <form id="orderForm">
+                <div class="input-group">
+                    <label>Your Name / Shop Name</label>
+                    <input type="text" id="clientName" placeholder="e.g. Kamal Perera / City Stores" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone / WhatsApp Number</label>
+                    <input type="tel" id="clientPhone" placeholder="e.g. 077 123 4567" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Select Software or Service</label>
+                    <select id="serviceType" required>
+                        <option value="TecPro Pawning System (Windows)">TecPro Pawning System (Windows)</option>
+                        <option value="TecPro Reload Utility (Android)">TecPro Reload Utility (Android)</option>
+                        <option value="TecPro Retail POS System">TecPro Retail POS System</option>
+                        <option value="Custom Android App">Custom Android App</option>
+                        <option value="Custom Windows Software">Custom Windows Software</option>
+                        <option value="Custom Business Website">Custom Business Website</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Additional Requirements (Optional)</label>
+                    <textarea id="clientMessage" rows="3" placeholder="Tell us about your business requirements..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Send Inquiry via WhatsApp 🚀</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass">
+        <p>© 2026 <strong>TecPro Software Home</strong>. Developed by Aruna Ruwandeepa.</p>
+        <p class="footer-sub">Email: arunaruwandeepamarambage@gmail.com</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
